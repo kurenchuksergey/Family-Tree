@@ -5,9 +5,9 @@
 - {id: burzhimsky, name: Буржимские и Мычко, color: '#b5483a'}
 - {id: lashkov, name: Лашковы, color: '#2e7f9e'}
 - {id: kozlov, name: Козловы, color: '#6b8e23'}
-- {id: puninsky, name: Пунинские, color: '#3f5fa8'}
+- {id: puninsky, name: Пунинские, color: '#3f5fa8', crest: {file: crest-kulpa.svg, name: Кульпа, doc: D049, note: Герб рода Кульпановичей-Пунинских. Связь семьи с этим родом не доказана.}}
 - {id: sheffer, name: Шефферы, color: '#c2638b'}
 - {id: mychko-namesakes, name: Однофамильцы Мычко и Скрипка, color: '#8a6d5a'}
-- {id: puninsky-historic, name: Кульпановичи-Пунинские (исторический род), color: '#5b6b8c'}
+- {id: puninsky-historic, name: Кульпановичи-Пунинские (исторический род), color: '#5b6b8c', crest: {file: crest-kulpa.svg, name: Кульпа, doc: D049, note: Герб этого рода.}}
 - {id: shidlovsky, name: Пунинский и Шидловские, color: '#94803a'}
 - {id: puninsky-namesakes, name: Однофамильцы Пунинские, color: '#6f7773'}

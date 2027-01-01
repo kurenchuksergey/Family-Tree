@@ -8,6 +8,7 @@ eleventyComputed: { title: "{{ p.display }}" }
 {% macro event(label, e) %}{% if e %}<dt>{{ label }}</dt><dd>{{ e.text }}{% if e.text and e.place %}<br>{% endif %}{{ e.place }} {{ m.doclinks(e.docs) }}</dd>{% endif %}{% endmacro %}
 <p class="id">{{ p.id }}</p>
 <h1>{{ p.display }}</h1>
+{% set crest = db.B[p.branch].crest %}{% if crest and not p.hidden %}<p class="crest"><img src="{{ ('/assets/' + crest.file) | url }}" alt="Герб {{ crest.name }}" width="48" height="70"><span>Герб «{{ crest.name }}». {{ crest.note }} {{ m.doclinks([crest.doc]) }}</span></p>{% endif %}
 {% if p.hidden %}<p class="note">Имя и даты этого человека не публикуются.</p>{% endif %}
 {% if p.group == "candidate" %}<p class="note warn">Родство с семьёй не доказано.</p>{% endif %}
 {% if p.role %}<p>{{ p.role }}</p>{% endif %}

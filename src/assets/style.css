@@ -49,3 +49,4 @@ body.bare header, body.bare .bar { display:none } .nd.new rect { stroke-width:5;
 .mn { border-bottom:1px solid var(--line) } .mn[hidden] { display:none } .mn summary { display:grid; grid-template-columns:52px 1fr minmax(0,220px); gap:12px; padding:9px 0; cursor:pointer; list-style:none } .mn summary::-webkit-details-marker { display:none } .mn summary:hover .mname { text-decoration:underline }
 .mid, .mbirth { color:var(--mute); font-size:14px } .mn[open] { background:var(--card); padding:0 14px 12px; margin:0 -14px }
 @media (max-width:560px) { .mn summary { grid-template-columns:44px 1fr } .mbirth { grid-column:2 } header { gap:8px 18px } nav { flex-wrap:wrap; gap:6px 16px } }
+.crest { display:flex; gap:14px; align-items:center; font-size:15px; color:var(--mute) } .crest img { flex:none }

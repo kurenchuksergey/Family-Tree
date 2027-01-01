@@ -13,7 +13,7 @@ bodyClass: wide
 <svg id="all" role="group" aria-label="Схема: все люди и их связи"></svg>
 <aside id="panel" aria-label="Сведения о человеке" hidden></aside>
 <noscript><p>Для схемы нужен JavaScript. Все данные есть в разделе «Люди».</p></noscript>
-<script>window.SITE = { graph: "{{ '/graph.json' | url }}", people: "{{ '/people/' | url }}", documents: "{{ '/documents/' | url }}", mentioned: "{{ '/mentioned/' | url }}" };</script>
+<script>window.SITE = { assets: "{{ '/assets/' | url }}", graph: "{{ '/graph.json' | url }}", people: "{{ '/people/' | url }}", documents: "{{ '/documents/' | url }}", mentioned: "{{ '/mentioned/' | url }}" };</script>
 <script src="{{ '/assets/vendor/d3.min.js' | url }}"></script>
 <script src="{{ '/assets/vendor/dagre.min.js' | url }}"></script>
 <script src="{{ '/assets/layout.js' | url }}"></script>
