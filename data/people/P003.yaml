@@ -1,7 +1,12 @@
 id: P003
-hidden: true
 gender: F
 group: family
+name: Лашкова Татьяна Михайловна
+role: Мать
+birth:
+  text: '1960'
+  year: 1960
+  place: гпт Кличев, Могилёвская область
 father:
   id: P006
   confidence: family

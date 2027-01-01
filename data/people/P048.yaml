@@ -1,7 +1,8 @@
 id: P048
-hidden: true
 gender: F
 group: family
+name: Марина
+role: Дочь Николая, двоюродная сестра матери
 father:
   id: P046
   confidence: family

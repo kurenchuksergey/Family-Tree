@@ -1,7 +1,8 @@
 id: P055
-hidden: true
 gender: F
 group: family
+name: Жанна
+role: Дочь Нади, двоюродная сестра матери
 mother:
   id: P054
   confidence: family

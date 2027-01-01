@@ -2,6 +2,7 @@ id: P072
 gender: M
 group: candidate
 name: Казимир Пунинский
+role: Исторический род Кульпановичей-Пунинских, связь с Анной не установлена
 father:
   id: P069
   confidence: published

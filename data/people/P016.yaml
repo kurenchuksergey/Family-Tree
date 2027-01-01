@@ -1,7 +1,10 @@
 id: P016
-hidden: true
 gender: M
 group: family
+name: Шеффер Валентин Иванович
+birth:
+  text: '1977'
+  year: 1977
 father:
   id: P017
   confidence: family

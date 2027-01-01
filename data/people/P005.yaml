@@ -1,7 +1,13 @@
 id: P005
-hidden: true
 gender: F
 group: family
+name: Буржимская Анна Брониславовна
+role: Бабушка по отцу
+birth:
+  text: 29.02.1936 (семейное свидетельство)
+  date: '1936-02-29'
+  year: 1936
+  place: Белоруссия (точное место неизвестно)
 father:
   id: P009
   confidence: family

@@ -2,6 +2,7 @@ id: P070
 gender: M
 group: candidate
 name: Михаил Пунинский
+role: Исторический род Кульпановичей-Пунинских, связь с Анной не установлена
 father:
   id: P068
   confidence: published

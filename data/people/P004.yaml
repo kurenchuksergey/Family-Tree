@@ -1,7 +1,15 @@
 id: P004
-hidden: true
 gender: M
 group: family
+name: Куренчук Николай Андреевич
+role: Дед по отцу
+birth:
+  text: 05.09.1932
+  date: '1932-09-05'
+  year: 1932
+  place: х. Любязь, Камень-Каширский повет, Полесское воеводство (ныне Волынская обл.)
+  docs:
+  - D088
 father:
   id: P008
   confidence: documented
@@ -12,3 +20,5 @@ mother:
   confidence: documented
   docs:
   - D088
+documents:
+- D088

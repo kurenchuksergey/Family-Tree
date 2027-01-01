@@ -1,7 +1,8 @@
 id: P039
-hidden: true
 gender: F
 group: family
+name: Людмила
+role: Дочь брата деда Николая
 father:
   id: P037
   confidence: family

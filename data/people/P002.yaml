@@ -1,7 +1,12 @@
 id: P002
-hidden: true
 gender: M
 group: family
+name: Куренчук Сергей Николаевич
+role: Отец
+birth:
+  text: '1960'
+  year: 1960
+  place: Магадан, СССР
 father:
   id: P004
   confidence: family

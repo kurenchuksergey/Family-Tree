@@ -2,6 +2,7 @@ id: P073
 gender: M
 group: candidate
 name: Варфоломей Пунинский
+role: Исторический род Кульпановичей-Пунинских, связь с Анной не установлена
 father:
   id: P070
   confidence: published

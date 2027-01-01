@@ -2,6 +2,7 @@ id: P033
 gender: M
 group: family
 name: Пунинский Пётр
+role: Брат прабабушки Анны
 father:
   id: P029
   confidence: family

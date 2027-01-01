@@ -1,7 +1,8 @@
 id: P045
-hidden: true
 gender: F
 group: family
+name: Елена
+role: Дочь Тимофея, двоюродная сестра матери
 father:
   id: P043
   confidence: family

@@ -1,7 +1,12 @@
 id: P001
-hidden: true
 gender: F
 group: family
+name: Куренчук Анна Сергеевна
+role: Исследователь
+birth:
+  text: '1984'
+  year: 1984
+  place: гпт Кличев, Могилёвская область, Белорусская ССР
 father:
   id: P002
   confidence: family

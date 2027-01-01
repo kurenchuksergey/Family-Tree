@@ -2,6 +2,7 @@ id: P078
 gender: M
 group: candidate
 name: Иероним Пунинский
+role: Исторический род Кульпановичей-Пунинских, связь с Анной не установлена
 father:
   id: P072
   confidence: published

@@ -1,7 +1,8 @@
 id: P047
-hidden: true
 gender: F
 group: family
+name: Валя
+role: Дочь Николая, двоюродная сестра матери
 father:
   id: P046
   confidence: family

@@ -1,7 +1,8 @@
 id: P053
-hidden: true
 gender: F
 group: family
+name: Тамара
+role: Дочь Нины, двоюродная сестра матери
 mother:
   id: P051
   confidence: family

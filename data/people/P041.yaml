@@ -1,7 +1,15 @@
 id: P041
-hidden: true
 gender: F
 group: family
+name: Люба (Luba) Коренчук
+role: Сестра деда Николая
+birth:
+  text: 01.02.1939
+  date: '1939-02-01'
+  year: 1939
+  place: с. Любязь
+  docs:
+  - D086
 father:
   id: P008
   confidence: documented
@@ -12,3 +20,5 @@ mother:
   confidence: documented
   docs:
   - D086
+documents:
+- D086

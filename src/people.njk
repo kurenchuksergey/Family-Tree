@@ -10,4 +10,4 @@ permalink: /people/
 <table><tr><th>ID</th><th>Имя</th><th>Рождение</th><th>Документы</th></tr>
 {% for p in db.people %}{% if p.group == g[0] and not p.hidden %}<tr><td>{{ p.id }}</td><td>{{ m.person(p) }}</td><td>{{ p.birth.year }}</td><td>{{ p.documents.length if p.documents else "" }}</td></tr>{% endif %}{% endfor %}
 </table>{% endfor %}
-<p class="note">Люди, которые могут быть живы, в списке не показаны.</p>
+<p class="note">Скрытые люди в списке не показаны.</p>

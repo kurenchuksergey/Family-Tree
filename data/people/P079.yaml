@@ -2,6 +2,7 @@ id: P079
 gender: M
 group: candidate
 name: Леон Пунинский
+role: Исторический род Кульпановичей-Пунинских, связь с Анной не установлена
 father:
   id: P072
   confidence: published

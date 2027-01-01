@@ -1,7 +1,8 @@
 id: P052
-hidden: true
 gender: M
 group: family
+name: Володя
+role: Сын Нины, двоюродный брат матери
 mother:
   id: P051
   confidence: family

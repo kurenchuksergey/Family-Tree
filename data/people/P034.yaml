@@ -2,6 +2,7 @@ id: P034
 gender: M
 group: family
 name: Пунинский Фёдор
+role: Брат прабабушки Анны
 father:
   id: P029
   confidence: family

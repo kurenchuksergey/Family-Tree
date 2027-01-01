@@ -1,7 +1,15 @@
 id: P094
-hidden: true
 gender: M
 group: family
+name: Иоаким (Joakim), сын Андрея Коренчука и Серафимы
+role: Брат деда Николая (документально)
+birth:
+  text: 25.02.1935 (крещён 03.03.1935)
+  date: '1935-02-25'
+  year: 1935
+  place: Любязь (вероятно хутор, в графе места рождения имеется исправление)
+  docs:
+  - D076
 father:
   id: P008
   confidence: documented
@@ -12,3 +20,6 @@ mother:
   confidence: documented
   docs:
   - D076
+documents:
+- D076
+- D088

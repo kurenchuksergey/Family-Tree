@@ -1,7 +1,8 @@
 id: P050
-hidden: true
 gender: F
 group: family
+name: Ольга
+role: Дочь Василия, двоюродная сестра матери
 father:
   id: P049
   confidence: family
