@@ -2,6 +2,10 @@ id: P015
 gender: M
 group: family
 name: Шеффер Антон Валентинович
+birth:
+  text: 24.12.2004
+  date: '2004-12-24'
+  year: 2004
 father:
   id: P016
   confidence: family

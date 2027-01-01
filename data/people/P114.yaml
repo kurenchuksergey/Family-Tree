@@ -1,0 +1,15 @@
+id: P114
+gender: M
+group: family
+name: Куренчук Сергей Сергеевич
+role: Брат Анны
+birth:
+  text: 24.12.1996
+  date: '1996-12-24'
+  year: 1996
+father:
+  id: P002
+  confidence: family
+mother:
+  id: P003
+  confidence: family
