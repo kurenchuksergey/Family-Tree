@@ -8,6 +8,6 @@
 - {id: puninsky, name: Пунинские, color: '#3f5fa8', crest: {file: crest-kulpa.png, name: Кульпа, doc: D049, note: Герб рода Кульпановичей-Пунинских. Связь семьи с этим родом не доказана.}}
 - {id: sheffer, name: Шефферы, color: '#c2638b'}
 - {id: mychko-namesakes, name: Однофамильцы Мычко и Скрипка, color: '#8a6d5a'}
-- {id: puninsky-historic, name: Кульпановичи-Пунинские (исторический род), color: '#5b6b8c', crest: {file: crest-kulpa.png, name: Кульпа, doc: D049, note: Герб этого рода.}}
+- {id: puninsky-historic, name: Кульпановичи-Пунинские (исторический род), color: '#5b6b8c', crest: {file: crest-kulpa.png, name: Кульпа, doc: D049, note: Герб этого рода., own: true}}
 - {id: shidlovsky, name: Пунинский и Шидловские, color: '#94803a'}
 - {id: puninsky-namesakes, name: Однофамильцы Пунинские, color: '#6f7773'}
