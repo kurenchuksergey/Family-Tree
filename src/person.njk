@@ -19,4 +19,4 @@ eleventyComputed: { title: "{{ p.display }}" }
 </dl>
 {% if p.group == "family" %}<p><a href="{{ '/' | url }}?root={{ p.id }}">Показать в дереве</a></p>{% endif %}
 {% if p.documents %}<h2>Документы</h2>
-<ul class="docs">{% for id in p.documents %}{% set d = db.D[id] %}<li>{{ m.doclinks([id]) }} {{ d.title or "Запись скрыта: в ней упомянут человек, который может быть жив" }}</li>{% endfor %}</ul>{% endif %}
+<ul class="docs">{% for id in p.documents %}{% set d = db.D[id] %}<li>{{ m.doclinks([id]) }} {{ d.title or "Запись скрыта: в ней упомянут человек, который может быть жив" }}{% if d.urls %} <a href="{{ d.urls[0] }}" target="_blank" rel="noopener">Открыть в архиве ↗</a>{% endif %}{% if d.archive_ref %}<br><small>{{ d.archive_ref }}</small>{% endif %}</li>{% endfor %}</ul>{% endif %}

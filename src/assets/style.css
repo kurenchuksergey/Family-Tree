@@ -27,3 +27,6 @@ table { width:100%; border-collapse:collapse; font-size:15px } th { text-align:l
 .person span { color:var(--mute) } .person a { margin-top:auto }
 .person.family { border-left-color:var(--grey) } .person.documented { border-left-color:var(--green) } .person.indirect { border-left-color:var(--ochre) }
 .person.hidden-person { background:var(--bg); border-style:dashed; color:var(--mute) }
+#panel { position:fixed; top:0; right:0; bottom:0; width:min(400px,100vw); padding:20px 24px; overflow:auto; background:var(--card); border-left:1px solid var(--line); z-index:10 } #panel[hidden] { display:none }
+#panel h2 { margin:0 44px 8px 0 } #panel button { position:absolute; top:12px; right:12px; width:40px; height:40px; font-size:26px; line-height:1; background:none; border:0; color:var(--ink); cursor:pointer }
+#panel li { margin:14px 0 } #panel small { display:block; overflow-wrap:anywhere }
