@@ -1,14 +1,16 @@
 import { load } from "./lib/load.js";
 import { graph } from "./lib/graph.js";
 
+const confidence = {
+  documented: "подтверждено документом",
+  indirect: "косвенно: отчество или совпадение данных",
+  family: "семейное свидетельство",
+  published: "по опубликованной родословной",
+};
+
 export default function (config) {
-  config.addGlobalData("db", () => { const db = load(); db.graph = graph(db); return db; });
-  config.addGlobalData("confidence", {
-    documented: "подтверждено документом",
-    indirect: "косвенно: отчество или совпадение данных",
-    family: "семейное свидетельство",
-    published: "по опубликованной родословной",
-  });
+  config.addGlobalData("db", () => { const db = load(); db.graph = graph(db, confidence); return db; });
+  config.addGlobalData("confidence", confidence);
   // текст со ссылками на P, D и C; ссылки ведут только на существующие открытые записи
   config.addFilter("refs", (text, db) => {
     const url = (u) => (process.env.PATH_PREFIX ?? "/Family-Tree/").replace(/\/$/, "") + u;
