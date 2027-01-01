@@ -2,9 +2,9 @@ id: P051
 gender: F
 group: family
 branch: lashkov
-name: Нина
+name: Лашкова Нина Сидоровна
 role: Сестра деда Михаила
 related:
 - id: P006
   kind: sibling
-  text: сестра Михаила
+  text: сестра Михаила; фамилия и отчество уточнены по семейному свидетельству 01.01.2027
