@@ -33,12 +33,11 @@
     .html((p) => `<div xmlns="http://www.w3.org/1999/xhtml" class="nt"><b>${esc(p.name)}</b><span>${esc([p.years || (p.y && !p.exact ? `≈ ${Math.floor(p.y / 10) * 10}-е` : ""), p.docs.length ? "док. " + p.docs.length : ""].filter(Boolean).join(" · "))}</span></div>`);
 
   // герб рода справа на карточке, во всю её высоту
-  const crest = Object.fromEntries(G.branches.filter((b) => b.crest).map((b) => [b.id, b.crest]));
-  node.filter((p) => crest[p.branch]).insert("image", "foreignObject").attr("class", "arms").attr("href", (p) => SITE.assets + crest[p.branch].file)
+  node.filter((p) => p.crest).insert("image", "foreignObject").attr("class", "arms").attr("href", (p) => SITE.assets + p.crest.file)
     .attr("x", w / 2 - 50).attr("y", -h / 2 + 8).attr("width", 46).attr("height", 76)
-    .append("title").text((p) => `Герб ${crest[p.branch].name}. ${crest[p.branch].note}`);
+    .append("title").text((p) => `Герб ${p.crest.name}. ${p.crest.note}`);
 
-  node.filter((p) => crest[p.branch]).select(".nt").classed("with-arms", true);
+  node.filter((p) => p.crest).select(".nt").classed("with-arms", true);
 
   const everyone = new Set(G.people.map((p) => p.id));
   let shown = new Set();
@@ -129,7 +128,7 @@
     const seen = [...p.seen.documents.map((x) => `<li>${doc(x.id)} ${esc(x.title)}</li>`),
       ...p.seen.records.map((x) => `<li><span class="mid">${esc(x.id)}</span> ${x.same ? esc(x.name) + " (запись об этом человеке)" : `<a href="${SITE.mentioned}#${encodeURIComponent(x.id)}">${esc(x.name)}</a>`}</li>`)];
     panel.innerHTML = `<button type="button" class="close" aria-label="Закрыть">×</button><p class="id">${esc(p.id)}</p><h2>${esc(p.name)}</h2>
-      ${crest[p.branch] ? `<p class="crest"><img src="${SITE.assets}${esc(crest[p.branch].file)}" alt="Герб ${esc(crest[p.branch].name)}" width="64"><span>Герб «${esc(crest[p.branch].name)}». ${esc(crest[p.branch].note)} ${doc(crest[p.branch].doc)}</span></p>` : ""}
+      ${p.crest ? `<p class="crest"><img src="${SITE.assets}${esc(p.crest.file)}" alt="Герб ${esc(p.crest.name)}" width="64"><span>Герб «${esc(p.crest.name)}». ${esc(p.crest.note)} ${doc(p.crest.doc)}</span></p>` : ""}
       ${p.role ? `<p>${esc(p.role)}</p>` : ""}${p.group === "candidate" ? '<p class="note warn">Родство с семьёй не доказано.</p>' : ""}
       <dl>${event("Рождение", p.birth)}${!p.exact && p.y && !p.hidden ? `<dt>На схеме</dt><dd class="note">Год рождения неизвестен, место выбрано по родне: примерно ${Math.floor(p.y / 10) * 10}-е.</dd>` : ""}${event("Смерть", p.death)}${kin}</dl>
       <h3>Документы</h3>${p.docs.length ? `<ul class="docs">${p.docs.map((x) => `<li>${doc(x.id)} ${esc(x.title)}<small>${esc(x.ref)}</small>${x.notes ? `<details><summary>Что в документе</summary><p>${esc(x.notes)}</p></details>` : ""}${safe(x.url) ? `<a href="${safe(x.url)}" target="_blank" rel="noopener">Открыть в архиве ↗</a>` : ""}</li>`).join("")}</ul>` : '<p class="note">Документов пока нет.</p>'}
