@@ -65,6 +65,7 @@ function arrange(G, visible) {
       done.add(u);
       const mate = u.parents.find((q) => q !== id && !used.has(q)), kids = u.children.map((c) => c.id).filter((c) => !used.has(c)).sort((a, b) => year(a) - year(b));
       const low = Math.max(...u.parents.map((q) => row[q]));
+      if (mate) corridor(s, 0, row[id], low + 1);
       const q = mate && full(mate), c = kids.length ? kidsBlock(kids, low) : null;
       const gap = (a, b) => (side > 0 ? clear(a, b) : clear(b, a));
       if (q) {
@@ -179,7 +180,8 @@ function arrange(G, visible) {
     if (p.e) {
       const { a, b, kind } = p.e, same = kind === "possible-same", bus = p.bus ?? (top(a) + top(b)) / 2;
       const [s, t] = row[a] <= row[b] ? [a, b] : [b, a];
-      links.push({ a, b, kind, d: `M${pos[s].x} ${same ? top(s) : bottom(s)}V${bus}H${pos[t].x}V${top(t)}` });
+      const k = same ? 16 : 0; // сдвиг, чтобы не слиться с линией от родителей
+      links.push({ a, b, kind, d: `M${pos[s].x + k} ${same ? top(s) : bottom(s)}V${bus}H${pos[t].x + k}V${top(t)}` });
       continue;
     }
     const { u, cx } = p; let start = null;
@@ -187,10 +189,10 @@ function arrange(G, visible) {
     else if (p.direct) {
       start = pos[u.parents[0]].y;
       const [a, b] = [...u.parents].sort((s, t) => pos[s].x - pos[t].x);
-      links.push({ u: u.key, p: a, kind: u.kind, wed: [cx, start], d: `M${pos[a].x + W / 2} ${start}H${pos[b].x - W / 2}` });
+      links.push({ u: u.key, p: a, kind: u.couple ?? u.kind, wed: [cx, start], d: `M${pos[a].x + W / 2} ${start}H${pos[b].x - W / 2}` });
     } else if (u.parents.length === 2) {
       start = p.wed;
-      u.parents.forEach((q, i) => links.push({ u: u.key, p: q, kind: u.kind, wed: i ? null : [cx, start], d: `M${pos[q].x} ${bottom(q)}V${start}H${cx}` }));
+      u.parents.forEach((q, i) => links.push({ u: u.key, p: q, kind: u.couple ?? u.kind, wed: i ? null : [cx, start], d: `M${pos[q].x} ${bottom(q)}V${start}H${cx}` }));
     }
     for (const c of u.children) {
       const d = start === null ? `M${pos[u.children[0].id].x} ${p.bus}H${pos[c.id].x}V${top(c.id)}`

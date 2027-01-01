@@ -28,5 +28,10 @@ for (const p of G.people) {
   for (const x of ids) for (const u of G.unions) if (u.children.some((c) => c.id === x)) u.parents.forEach((q) => ids.add(q));
   test(`предки ${p.id}`, ids);
 }
+for (const p of G.people) { // ближний круг: супруги, дети, братья, их супруги
+  const ids = new Set([p.id]);
+  for (let k = 0; k < 3; k++) for (const u of G.unions) { const all = [...u.parents, ...u.children.map((c) => c.id)]; if (all.some((x) => ids.has(x))) all.forEach((x) => ids.add(x)); }
+  test(`родня ${p.id}`, ids);
+}
 if (bad) process.exit(1);
 console.log("Схема в порядке: наложений и линий сквозь карточки нет");

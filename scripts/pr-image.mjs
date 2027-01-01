@@ -1,5 +1,5 @@
 // Картинка связей для описания пул-реквеста: node scripts/pr-image.mjs out.png P014 P122 P006
-// Без списка ID берёт людей, которых меняет ветка, и добавляет их ближайшую родню.
+// Без списка ID берёт людей, которых меняет ветка, и добавляет их ближайшую родню. Новые люди выделены фоном.
 import { execSync, spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { load } from "../lib/load.js";
@@ -16,9 +16,11 @@ if (!list.length) for (const id of [...ids]) {
 }
 if (!ids.size) { console.error("Людей для картинки нет"); process.exit(1); }
 
+const old = new Set(execSync("git ls-tree -r --name-only origin/main data/people").toString().match(/P\d{3}/g));
+const fresh = [...ids].filter((id) => !old.has(id)); // новые люди выделены фоном
 const site = spawn("npx", ["@11ty/eleventy", "--serve", "--quiet", "--port=8129"], { stdio: "ignore", detached: true });
 try {
-  const url = `http://localhost:8129/Family-Tree/?only=${[...ids]}&mark=${changed}`, browser = await chromium.launch();
+  const url = `http://localhost:8129/Family-Tree/?only=${[...ids]}&mark=${fresh}`, browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1.5 });
   for (let i = 0; ; i++) { try { await page.goto(url); break; } catch (e) { if (i > 30) throw e; await new Promise((r) => setTimeout(r, 500)); } }
   await page.waitForSelector("#all[data-w]");
