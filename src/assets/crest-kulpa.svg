@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 176" role="img" aria-label="Герб Кульпа">
+  <!-- по описанию в «Оршанском гербовнике», 1900, с. 114: в красном поле сломанная подкова концами вверх, над ней лук со стрелой -->
+  <g stroke="#6b4a0c" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M26 50 18 20l17 13L46 9l14 21L74 9l11 24 17-13-8 30Z" fill="#e2b33c"/>
+    <path d="M24 46h72v11H24z" fill="#cf9a25"/>
+    <g fill="#fff7dc"><circle cx="18" cy="18" r="5"/><circle cx="46" cy="8" r="5"/><circle cx="74" cy="8" r="5"/><circle cx="102" cy="18" r="5"/></g>
+  </g>
+  <path d="M10 62h100v72c0 22-26 24-50 38-24-14-50-16-50-38Z" fill="#b3202a" stroke="#4d0d12" stroke-width="4" stroke-linejoin="round"/>
+  <!-- подкова, разломанная внизу посередине -->
+  <g fill="none" stroke-linecap="butt">
+    <path d="M30 116c-3 20 8 34 24 37" stroke="#4d0d12" stroke-width="16"/><path d="M90 116c3 20-8 34-24 37" stroke="#4d0d12" stroke-width="16"/>
+    <path d="M30 117.500c-3 19 8 32 23 35" stroke="#e9edf0" stroke-width="11"/><path d="M90 117.500c3 19-8 32-23 35" stroke="#e9edf0" stroke-width="11"/>
+  </g>
+  <g fill="#4d0d12"><circle cx="30" cy="126" r="1.800"/><circle cx="35" cy="138" r="1.800"/><circle cx="44" cy="147" r="1.800"/><circle cx="90" cy="126" r="1.800"/><circle cx="85" cy="138" r="1.800"/><circle cx="76" cy="147" r="1.800"/></g>
+  <!-- лук и стрела -->
+  <path d="M18 106c8-4 12-16 24-17 8 0 12 5 18 5s10-5 18-5c12 1 16 13 24 17" fill="none" stroke="#4d0d12" stroke-width="8" stroke-linecap="round"/>
+  <path d="M18 106c8-4 12-16 24-17 8 0 12 5 18 5s10-5 18-5c12 1 16 13 24 17" fill="none" stroke="#e2b33c" stroke-width="4.500" stroke-linecap="round"/>
+  <path d="M18 106h84" stroke="#f6e7bd" stroke-width="2"/>
+  <path d="M60 124V78" stroke="#f4f6f7" stroke-width="4"/><path d="m60 66 7 15H53Z" fill="#f4f6f7"/><path d="m54 126 6-7 6 7M54 120l6-7 6 7" fill="none" stroke="#f4f6f7" stroke-width="2.500"/>
+</svg>

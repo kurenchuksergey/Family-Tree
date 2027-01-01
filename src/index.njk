@@ -6,13 +6,14 @@ bodyClass: wide
 <div class="bar">
   <label>Найти: <input id="find" list="names" placeholder="Имя или фамилия" autocomplete="off"></label><datalist id="names"></datalist>
   <button type="button" id="reset">Показать всех</button>
-  <span class="legend"><svg width="30" height="8"><path class="lk documented" d="M0 4H30"/></svg> документ <svg width="30" height="8"><path class="lk" d="M0 4H30"/></svg> рассказ или косвенно <svg width="30" height="8"><path class="lk guess" d="M0 4H30"/></svg> предположение</span>
+  <button type="button" id="line" aria-pressed="false">Прямые предки</button>
+  <span class="legend"><svg width="30" height="8"><path class="lk documented" d="M0 4H30"/></svg> документ <svg width="30" height="8"><path class="lk" d="M0 4H30"/></svg> рассказ или косвенно <svg width="30" height="8"><path class="lk guess" d="M0 4H30"/></svg> предположение <svg width="30" height="12"><path class="lk" d="M0 6H30"/><circle class="wed" cx="15" cy="6" r="5"/></svg> супруги · ≈ год неизвестен, место по родне</span>
 </div>
 <div id="branches" class="bar branches"></div>
 <svg id="all" role="group" aria-label="Схема: все люди и их связи"></svg>
 <aside id="panel" aria-label="Сведения о человеке" hidden></aside>
 <noscript><p>Для схемы нужен JavaScript. Все данные есть в разделе «Люди».</p></noscript>
-<script>window.SITE = { graph: "{{ '/graph.json' | url }}", people: "{{ '/people/' | url }}", documents: "{{ '/documents/' | url }}" };</script>
+<script>window.SITE = { assets: "{{ '/assets/' | url }}", graph: "{{ '/graph.json' | url }}", people: "{{ '/people/' | url }}", documents: "{{ '/documents/' | url }}", mentioned: "{{ '/mentioned/' | url }}" };</script>
 <script src="{{ '/assets/vendor/d3.min.js' | url }}"></script>
 <script src="{{ '/assets/vendor/dagre.min.js' | url }}"></script>
 <script src="{{ '/assets/layout.js' | url }}"></script>
