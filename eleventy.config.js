@@ -9,6 +9,19 @@ export default function (config) {
     family: "семейное свидетельство",
     published: "по опубликованной родословной",
   });
+  // текст со ссылками на P, D и C; ссылки ведут только на существующие открытые записи
+  config.addFilter("refs", (text, db) => {
+    const url = (u) => (process.env.PATH_PREFIX ?? "/Family-Tree/").replace(/\/$/, "") + u;
+    const safe = String(text ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    return safe.replace(/\b([PDC])\d{3}\b/g, (id, k) => {
+      const c = k === "C" && db.C[id];
+      if (c?.same_as) return `<a href="${url(`/people/${c.same_as}/`)}">${id}</a>`;
+      if (c && !c.hidden) return `<a href="${url("/mentioned/")}#${id}">${id}</a>`;
+      if (k === "P" && db.P[id]) return `<a href="${url(`/people/${id}/`)}">${id}</a>`;
+      if (k === "D" && db.D[id]) return `<a href="${url(`/documents/${id}/`)}">${id}</a>`;
+      return id;
+    });
+  });
   config.addFilter("json", (v) => JSON.stringify(v));
   config.addPassthroughCopy({
     "src/assets": "assets",

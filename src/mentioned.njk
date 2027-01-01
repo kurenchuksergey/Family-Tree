@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: Упомянутые в записях
+permalink: /mentioned/
+---
+<h1>Упомянутые в записях</h1>
+<p>Крёстные, поручители, соседи и однофамильцы из тех же метрик. Родство с семьёй не установлено, поэтому на схеме их нет.</p>
+<div class="filters">
+  <label>Поиск <input id="q" type="search" placeholder="Имя, фамилия, год, шифр" autocomplete="off"></label>
+  <label>Место <select id="v"><option value="">Все</option>{% for v in ["Любязь", "Хоцунь", "Любязский приход, село не уточнено", "Другие места"] %}<option>{{ v }}</option>{% endfor %}</select></label>
+  <span id="count" aria-live="polite"></span>
+</div>
+<div id="list">
+{% for c in db.mentioned %}{% if not c.hidden and not c.same_as %}<details class="mn" id="{{ c.id }}" data-v="{{ c.village }}">
+<summary><span class="mid">{{ c.id }}</span><span class="mname">{{ c.name }}</span><span class="mbirth">{{ c.birth }}</span></summary>
+<dl>
+{% if c.families %}<dt>Фамилии</dt><dd>{{ c.families }}</dd>{% endif %}
+{% if c.place %}<dt>Место</dt><dd>{{ c.place }}</dd>{% endif %}
+{% if c.info %}<dt>Сведения</dt><dd>{{ c.info | refs(db) | safe }}</dd>{% endif %}
+{% if c.status %}<dt>Что известно о родстве</dt><dd>{{ c.status | refs(db) | safe }}</dd>{% endif %}
+{% if c.archive_ref or c.urls %}<dt>Источник</dt><dd>{{ c.archive_ref | refs(db) | safe }}{% for u in c.urls %}<br><a href="{{ u }}" target="_blank" rel="noopener">Открыть источник{{ " " + loop.index if c.urls.length > 1 }} ↗</a>{% endfor %}</dd>{% endif %}
+</dl></details>
+{% endif %}{% endfor %}
+</div>
+<p id="none" hidden>Никого не нашлось. Попробуйте часть фамилии: в записях она пишется по-разному.</p>
+<script src="{{ '/assets/mentioned.js' | url }}"></script>

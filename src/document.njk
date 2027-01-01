@@ -12,9 +12,10 @@ eleventyComputed: { title: "{{ d.id }}" }
 {% if d.branch %}<dt>О ком</dt><dd>{{ d.branch }}</dd>{% endif %}
 {% if d.archive_ref %}<dt>Шифр</dt><dd>{{ d.archive_ref }}</dd>{% endif %}
 {% if d.urls %}<dt>Источник</dt><dd>{% for u in d.urls %}<a href="{{ u }}" rel="noopener">{{ u | truncate(70, true) }}</a><br>{% endfor %}</dd>{% elif d.source %}<dt>Источник</dt><dd>{{ d.source }}</dd>{% endif %}
-{% if d.notes %}<dt>Содержание и достоверность</dt><dd>{{ d.notes }}</dd>{% endif %}
+{% if d.notes %}<dt>Содержание и достоверность</dt><dd>{{ d.notes | refs(db) | safe }}</dd>{% endif %}
 {% if d.viewed %}<dt>Просмотрен</dt><dd>{{ d.viewed }}</dd>{% endif %}
 </dl>
 {% for f in d.files %}{% set u = ('/files/' + f) | url %}{% if f.endsWith('.pdf') %}<p><a href="{{ u }}">Открыть PDF ({{ f }})</a></p>{% else %}<a href="{{ u }}"><img class="scan" src="{{ u }}" alt="{{ d.title }}" loading="lazy"></a>{% endif %}{% endfor %}
 {% if d.copy_in_drive and not d.files %}<p class="note">Копия хранится в семейной папке на Google Диске.</p>{% endif %}{% endif %}
+{% if d.mentioned.length %}<h2>Также упомянуты</h2><ul>{% for id in d.mentioned %}{% set c = db.C[id] %}{% if not c.hidden %}<li><a href="{{ '/mentioned/' | url }}#{{ id }}">{{ c.name }}</a></li>{% endif %}{% endfor %}</ul>{% endif %}
 {% if d.people.length %}<h2>Люди</h2><ul>{% for id in d.people %}<li>{{ m.person(db.P[id]) }}</li>{% endfor %}</ul>{% endif %}
