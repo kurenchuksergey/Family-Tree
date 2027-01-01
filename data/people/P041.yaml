@@ -1,6 +1,7 @@
 id: P041
 gender: F
 group: family
+branch: kurenchuk
 name: Люба (Luba) Коренчук
 role: Сестра деда Николая
 birth:
@@ -22,3 +23,5 @@ mother:
   - D086
 documents:
 - D086
+spouses:
+- id: P042

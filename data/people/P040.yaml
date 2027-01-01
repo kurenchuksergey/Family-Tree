@@ -1,5 +1,10 @@
 id: P040
 gender: M
 group: family
+branch: kurenchuk
 name: Андрей
 role: Племянник деда Николая
+related:
+- id: P004
+  kind: nephew
+  text: племянник Николая, чей сын, неизвестно

@@ -1,6 +1,11 @@
 id: P022
 gender: F
 group: candidate
+branch: burzhimsky
 name: Буржимская Мария Николаевна (девичья фамилия неизвестна)
 documents:
 - D001
+related:
+- id: P009
+  kind: possible-spouse
+  text: жена вероятного Бронислава по извещению

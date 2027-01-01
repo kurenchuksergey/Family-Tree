@@ -1,6 +1,7 @@
 id: P091
 gender: M
 group: candidate
+branch: puninsky
 name: Пунинский Пётр Владимирович
 birth:
   text: 16.05.1907 / 17.05.1907
@@ -13,3 +14,7 @@ documents:
 - D063
 - D064
 - D065
+related:
+- id: P033
+  kind: possible-same
+  text: возможно, это он и есть

@@ -1,5 +1,10 @@
 id: P031
 gender: F
 group: family
+branch: kozlov
 name: Дуня (предположительно Козлова)
 role: Сестра прадеда Емельяна
+related:
+- id: P011
+  kind: sibling
+  text: сестра Емельяна

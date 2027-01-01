@@ -1,6 +1,11 @@
 id: P060
 gender: M
 group: candidate
+branch: puninsky
 name: Пунинский Владимир Михайлович
 documents:
 - D043
+related:
+- id: P029
+  kind: possible-same
+  text: возможно, это он и есть

@@ -1,7 +1,8 @@
 import { load } from "./lib/load.js";
+import { graph } from "./lib/graph.js";
 
 export default function (config) {
-  config.addGlobalData("db", () => load());
+  config.addGlobalData("db", () => { const db = load(); db.graph = graph(db); return db; });
   config.addGlobalData("confidence", {
     documented: "подтверждено документом",
     indirect: "косвенно: отчество или совпадение данных",
@@ -13,6 +14,7 @@ export default function (config) {
     "src/assets": "assets",
     files: "files",
     "node_modules/d3/dist/d3.min.js": "assets/vendor/d3.min.js",
+    "node_modules/@dagrejs/dagre/dist/dagre.min.js": "assets/vendor/dagre.min.js",
     "node_modules/family-chart/dist/family-chart.min.js": "assets/vendor/family-chart.min.js",
     "node_modules/family-chart/dist/styles/family-chart.css": "assets/vendor/family-chart.css",
   });

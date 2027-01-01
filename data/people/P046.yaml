@@ -1,5 +1,10 @@
 id: P046
 gender: M
 group: family
+branch: lashkov
 name: Николай (Лашков — предполагаемая фамилия)
 role: Брат деда Михаила
+related:
+- id: P006
+  kind: sibling
+  text: брат Михаила

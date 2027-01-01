@@ -1,7 +1,12 @@
 id: P062
 gender: M
 group: candidate
+branch: shidlovsky
 name: Пунинский Александр
 role: Исторический кандидат, связь с семьёй неизвестна
 documents:
 - D047
+spouses:
+- id: P063
+  docs:
+  - D047

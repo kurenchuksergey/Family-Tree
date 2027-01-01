@@ -1,5 +1,5 @@
 (async () => {
-  const people = await (await fetch(SITE.tree)).json();
+  const people = (await (await fetch(SITE.tree)).json()).filter((p) => p.data.group === "family");
   const byId = Object.fromEntries(people.map((p) => [p.id, p]));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const asked = new URLSearchParams(location.search).get("root");

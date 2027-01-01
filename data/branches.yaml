@@ -1,0 +1,13 @@
+# Ветки: порядок задаёт порядок в легенде
+- {id: kurenchuk, name: Куренчуки, color: '#2f6b52'}
+- {id: abramovich, name: Абрамовичи, color: '#a8741a'}
+- {id: minich, name: Миничи, color: '#7a5195'}
+- {id: burzhimsky, name: Буржимские и Мычко, color: '#b5483a'}
+- {id: lashkov, name: Лашковы, color: '#2e7f9e'}
+- {id: kozlov, name: Козловы, color: '#6b8e23'}
+- {id: puninsky, name: Пунинские, color: '#3f5fa8'}
+- {id: sheffer, name: Шефферы, color: '#c2638b'}
+- {id: mychko-namesakes, name: Однофамильцы Мычко и Скрипка, color: '#8a6d5a'}
+- {id: puninsky-historic, name: Кульпановичи-Пунинские (исторический род), color: '#5b6b8c'}
+- {id: shidlovsky, name: Пунинский и Шидловские, color: '#94803a'}
+- {id: puninsky-namesakes, name: Однофамильцы Пунинские, color: '#6f7773'}

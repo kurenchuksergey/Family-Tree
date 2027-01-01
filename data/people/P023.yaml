@@ -1,5 +1,10 @@
 id: P023
 gender: M
 group: family
+branch: burzhimsky
 name: Яков (возможно Скрипко; отчество неизвестно)
 role: Предполагаемый муж прабабушки Елизаветы (не кровный предок Анны)
+related:
+- id: P010
+  kind: possible-spouse
+  text: предполагаемый муж Елизаветы

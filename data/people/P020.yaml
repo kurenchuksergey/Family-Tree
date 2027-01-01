@@ -1,6 +1,7 @@
 id: P020
 gender: M
 group: candidate
+branch: mychko-namesakes
 name: Скрипка Фома Васильевич
 role: Однофамилец; прежняя гипотеза о брате Елизаветы отвергнута по семейному уточнению
 birth:
@@ -14,3 +15,7 @@ death:
 documents:
 - D015
 - D016
+spouses:
+- id: P021
+  docs:
+  - D015

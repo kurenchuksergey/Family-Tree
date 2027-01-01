@@ -1,6 +1,7 @@
 id: P024
 gender: M
 group: family
+branch: burzhimsky
 name: Мычко Макар Васильевич (очень вероятное совпадение)
 role: Родной старший брат прабабушки Елизаветы по воспоминаниям Анны
 birth:
@@ -13,3 +14,7 @@ documents:
 - D023
 - D024
 - D025
+related:
+- id: P010
+  kind: sibling
+  text: старший брат Елизаветы

@@ -1,6 +1,7 @@
 id: P037
 gender: M
 group: family
+branch: kurenchuk
 name: Сергей (вариант фамилии неизвестен)
 role: Брат деда Николая
 father:
@@ -9,3 +10,5 @@ father:
 mother:
   id: P057
   confidence: family
+spouses:
+- id: P038

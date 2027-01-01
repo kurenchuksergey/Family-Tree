@@ -1,5 +1,10 @@
 id: P036
 gender: M
 group: family
+branch: puninsky
 name: Пунинский (имя неизвестно)
 role: Брат прапрадеда Владимира
+related:
+- id: P029
+  kind: sibling
+  text: брат Владимира

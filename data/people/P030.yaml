@@ -1,5 +1,10 @@
 id: P030
 gender: M
 group: family
+branch: kozlov
 name: Козлов Макар
 role: Брат прадеда Емельяна
+related:
+- id: P011
+  kind: sibling
+  text: брат Емельяна

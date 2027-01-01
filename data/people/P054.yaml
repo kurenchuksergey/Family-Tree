@@ -1,5 +1,10 @@
 id: P054
 gender: F
 group: family
+branch: lashkov
 name: Надя
 role: Сестра деда Михаила
+related:
+- id: P006
+  kind: sibling
+  text: сестра Михаила

@@ -1,6 +1,7 @@
 id: P014
 gender: M
 group: candidate
+branch: lashkov
 name: Лажков Сидор Семёнович
 birth:
   text: '1899'
@@ -11,3 +12,7 @@ death:
   year: 1944
 documents:
 - D009
+related:
+- id: P006
+  kind: possible-parent
+  text: вероятный отец Михаила
