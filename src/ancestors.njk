@@ -11,7 +11,7 @@ bodyClass: wide
 <div id="tree" class="f3"></div>
 <aside id="panel" aria-label="Документы человека" hidden></aside>
 <noscript><p>Для дерева нужен JavaScript. Все данные есть в разделе «Люди».</p></noscript>
-<script>window.SITE = { tree: "{{ '/tree.json' | url }}", people: "{{ '/people/' | url }}", documents: "{{ '/documents/' | url }}" };</script>
+<script>window.SITE = { crests: { {% for b in db.branches %}{% if b.crest %}"{{ b.id }}": "{{ ('/assets/' + b.crest.file) | url }}", {% endif %}{% endfor %} }, tree: "{{ '/tree.json' | url }}", people: "{{ '/people/' | url }}", documents: "{{ '/documents/' | url }}" };</script>
 <script src="{{ '/assets/vendor/d3.min.js' | url }}"></script>
 <script src="{{ '/assets/vendor/family-chart.min.js' | url }}"></script>
 <script src="{{ '/assets/ancestors.js' | url }}"></script>

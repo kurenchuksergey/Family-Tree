@@ -50,3 +50,5 @@ body.bare header, body.bare .bar { display:none } .nd.new rect { stroke-width:5;
 .mid, .mbirth { color:var(--mute); font-size:14px } .mn[open] { background:var(--card); padding:0 14px 12px; margin:0 -14px }
 @media (max-width:560px) { .mn summary { grid-template-columns:44px 1fr } .mbirth { grid-column:2 } header { gap:8px 18px } nav { flex-wrap:wrap; gap:6px 16px } }
 .crest { display:flex; gap:14px; align-items:center; font-size:15px; color:var(--mute) } .crest img { flex:none }
+.nt.with-arms { padding-right:52px; font-size:15.5px } .nt.with-arms span { font-size:13px } .person.with-arms { padding-right:60px } .person { background-repeat:no-repeat; background-position:right 6px center; background-size:auto 80px }
+.person.with-arms b { -webkit-line-clamp:3 }

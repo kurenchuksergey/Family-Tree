@@ -32,11 +32,13 @@
   node.append("foreignObject").attr("x", -w / 2).attr("y", -h / 2).attr("width", w).attr("height", h)
     .html((p) => `<div xmlns="http://www.w3.org/1999/xhtml" class="nt"><b>${esc(p.name)}</b><span>${esc([p.years || (p.y && !p.exact ? `≈ ${Math.floor(p.y / 10) * 10}-е` : ""), p.docs.length ? "док. " + p.docs.length : ""].filter(Boolean).join(" · "))}</span></div>`);
 
-  // герб рода в правом нижнем углу карточки
+  // герб рода справа на карточке, во всю её высоту
   const crest = Object.fromEntries(G.branches.filter((b) => b.crest).map((b) => [b.id, b.crest]));
-  node.filter((p) => crest[p.branch]).append("image").attr("href", (p) => SITE.assets + crest[p.branch].file)
-    .attr("x", w / 2 - 36).attr("y", h / 2 - 51).attr("width", 32).attr("height", 48)
+  node.filter((p) => crest[p.branch]).insert("image", "foreignObject").attr("class", "arms").attr("href", (p) => SITE.assets + crest[p.branch].file)
+    .attr("x", w / 2 - 50).attr("y", -h / 2 + 8).attr("width", 46).attr("height", 76)
     .append("title").text((p) => `Герб ${crest[p.branch].name}. ${crest[p.branch].note}`);
+
+  node.filter((p) => crest[p.branch]).select(".nt").classed("with-arms", true);
 
   const everyone = new Set(G.people.map((p) => p.id));
   let shown = new Set();
