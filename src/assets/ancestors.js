@@ -17,7 +17,8 @@
     .setCardDim({ width: 200, height: 92 })
     .setCardInnerHtmlCreator((d) => {
       const p = d.data.data;
-      return `<div class="person ${p.hidden ? "hidden-person" : p.proof}">
+      const arms = !p.hidden && SITE.crests[p.branch];
+      return `<div class="person ${p.hidden ? "hidden-person" : p.proof}${arms ? " with-arms" : ""}"${arms ? ` style="background-image:url('${esc(arms)}')"` : ""}>
         <b>${esc(p.name)}</b><span>${esc(p.years)}</span>
         ${p.hidden ? "" : `<a href="${SITE.people}${encodeURIComponent(d.data.id)}/" data-docs="${p.docs.length ? esc(d.data.id) : ""}" onclick="event.stopPropagation()">${p.docs.length ? "Документы: " + p.docs.length : "Подробнее"}</a>`}
       </div>`;
