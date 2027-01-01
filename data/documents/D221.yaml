@@ -1,0 +1,14 @@
+id: D221
+branch: Лашковы / Козловы
+title: Проверка на однофамильцев по базе «Жниво»
+archive_ref: db.zhnivo.com, 15 млн записей, запросы 01.01.2027
+urls:
+- https://db.zhnivo.com/by/belarus-genealogical-databases/?surname=лашков|лажков&first_name=сидор
+- https://db.zhnivo.com/by/belarus-genealogical-databases/?surname=лашков*|лажков*&district=могил
+- https://db.zhnivo.com/by/belarus-genealogical-databases/?surname=козлов*&place=михеевка&region=могил
+- https://db.zhnivo.com/by/belarus-genealogical-databases/?surname=козлов&first_name=емельян
+notes: 'Сидор Лашков или Лажков во всей базе один: Семёнович, 1899, Агеевка. Козловых из Михеевки четверо, Николаевич
+  среди них только Антон. Емельян Николаевич Козлов во всей базе встречается только в Чаусском уезде. Лашковы из
+  Павловки: Дмитриевичи и Сергей Петрович 1922 г.р., возможно, сын Петра. База неполная, поэтому это довод, а не
+  доказательство.'
+viewed: 01.01.2027

@@ -15,6 +15,8 @@ documents:
 - D064
 - D065
 - D213
+- D044
+- D220
 related:
 - id: P033
   kind: possible-same
