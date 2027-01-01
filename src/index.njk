@@ -1,0 +1,15 @@
+---
+layout: base.njk
+title: Дерево
+bodyClass: wide
+---
+<div class="bar">
+  <label>Показать от: <select id="root"></select></label>
+  <span class="legend"><i class="k documented"></i>родители по документу <i class="k indirect"></i>косвенно <i class="k family"></i>семейный рассказ</span>
+</div>
+<div id="tree" class="f3"></div>
+<noscript><p>Для дерева нужен JavaScript. Все данные есть в разделе «Люди».</p></noscript>
+<script>window.SITE = { tree: "{{ '/tree.json' | url }}", people: "{{ '/people/' | url }}" };</script>
+<script src="{{ '/assets/vendor/d3.min.js' | url }}"></script>
+<script src="{{ '/assets/vendor/family-chart.min.js' | url }}"></script>
+<script src="{{ '/assets/tree.js' | url }}"></script>

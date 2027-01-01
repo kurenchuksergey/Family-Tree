@@ -1,0 +1,26 @@
+id: P057
+gender: F
+group: family
+name: Серафима Иоакимовна Кречко-Минич / Минич (фамилия по метрике, чтение уточняется)
+role: Прабабушка по отцу
+birth:
+  text: 1911 (метрики 1932, 1935)
+  year: 1911
+  docs:
+  - D079
+  - D088
+father:
+  id: P097
+  confidence: documented
+  docs:
+  - D079
+  - D088
+mother:
+  id: P098
+  confidence: documented
+  docs:
+  - D079
+documents:
+- D079
+- D082
+- D088

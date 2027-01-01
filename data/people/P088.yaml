@@ -1,0 +1,13 @@
+id: P088
+gender: F
+group: candidate
+name: Пунинская Полина Николаевна
+role: Историческая однофамилица; связь не установлена
+birth:
+  text: '1878'
+  year: 1878
+death:
+  text: '1943'
+  year: 1943
+documents:
+- D058

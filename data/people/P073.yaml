@@ -1,0 +1,11 @@
+id: P073
+gender: M
+group: candidate
+name: Варфоломей Пунинский
+father:
+  id: P070
+  confidence: published
+  docs:
+  - D049
+documents:
+- D049

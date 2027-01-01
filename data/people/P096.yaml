@@ -1,0 +1,30 @@
+id: P096
+gender: F
+group: family
+name: Анастасия Львовна Абрамович
+role: Прапрабабушка по отцовской линии
+birth:
+  text: 29.10.1869 ст.ст. (10.11.1869 н.ст.), крещена в тот же день
+  date: '1869-11-10'
+  year: 1869
+  place: с. Любязь
+  docs:
+  - D130
+father:
+  id: P102
+  confidence: documented
+  docs:
+  - D130
+mother:
+  id: P110
+  confidence: documented
+  docs:
+  - D130
+documents:
+- D079
+- D089
+- D092
+- D093
+- D096
+- D130
+- D179

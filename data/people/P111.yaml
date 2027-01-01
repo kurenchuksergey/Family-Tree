@@ -1,0 +1,26 @@
+id: P111
+gender: M
+group: family
+name: Павел Львович Абрамович
+role: Родной брат прапрабабушки Анастасии
+birth:
+  text: 06.11.1871 ст.ст. (18.11 н.ст.), крещён в тот же день
+  date: '1871-11-18'
+  year: 1871
+  place: с. Любязь
+  docs:
+  - D128
+father:
+  id: P102
+  confidence: documented
+  docs:
+  - D128
+mother:
+  id: P110
+  confidence: documented
+  docs:
+  - D128
+documents:
+- D128
+- D130
+- D179

@@ -1,0 +1,11 @@
+id: P067
+gender: M
+group: candidate
+name: Стефан Пунинский
+father:
+  id: P066
+  confidence: published
+  docs:
+  - D049
+documents:
+- D049

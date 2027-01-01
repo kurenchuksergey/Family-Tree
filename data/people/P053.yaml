@@ -1,0 +1,7 @@
+id: P053
+hidden: true
+gender: F
+group: family
+mother:
+  id: P051
+  confidence: family

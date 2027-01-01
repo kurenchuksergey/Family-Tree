@@ -1,0 +1,11 @@
+id: P076
+gender: M
+group: candidate
+name: Захарий Пунинский
+father:
+  id: P071
+  confidence: published
+  docs:
+  - D049
+documents:
+- D049

@@ -1,0 +1,9 @@
+id: P032
+gender: M
+group: family
+name: Пунинский Александр
+death:
+  text: В период революции (по семейному рассказу)
+father:
+  id: P029
+  confidence: family

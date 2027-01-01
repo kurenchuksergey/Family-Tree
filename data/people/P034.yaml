@@ -1,0 +1,7 @@
+id: P034
+gender: M
+group: family
+name: Пунинский Фёдор
+father:
+  id: P029
+  confidence: family

@@ -1,0 +1,2 @@
+{% macro doclinks(ids) %}{% for d in ids %}<a class="doc" href="{{ ('/documents/' + d + '/') | url }}">{{ d }}</a> {% endfor %}{% endmacro %}
+{% macro person(p) %}<a href="{{ ('/people/' + p.id + '/') | url }}">{{ p.display }}</a>{% endmacro %}

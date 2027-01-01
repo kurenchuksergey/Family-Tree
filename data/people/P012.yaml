@@ -1,0 +1,17 @@
+id: P012
+gender: F
+group: family
+name: Пунинская Анна Владимировна
+role: Прабабушка по матери
+birth:
+  text: Около 1895–1896 (расчёт по возрасту на момент смерти)
+  year: 1895
+death:
+  text: 1974, 78 лет (по семейному рассказу)
+  year: 1974
+father:
+  id: P029
+  confidence: family
+mother:
+  id: P056
+  confidence: family

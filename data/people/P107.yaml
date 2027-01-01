@@ -1,0 +1,32 @@
+id: P107
+gender: F
+group: family
+name: Евпраксия Игнатьевна Куринчук
+role: Сестра прапрадеда Кирилла
+birth:
+  text: 15.10.1886 ст.ст. (27.10 н.ст.), крещена в тот же день
+  date: '1886-10-27'
+  year: 1886
+  place: с. Любязь
+  docs:
+  - D100
+death:
+  text: 02.01.1889 ст.ст. (14.01 н.ст.), погребена в тот же день, от коклюша
+  date: '1889-01-14'
+  year: 1889
+  docs:
+  - D098
+father:
+  id: P099
+  confidence: documented
+  docs:
+  - D100
+mother:
+  id: P104
+  confidence: documented
+  docs:
+  - D100
+documents:
+- D098
+- D100
+- D103

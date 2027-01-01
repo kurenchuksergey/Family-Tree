@@ -1,0 +1,11 @@
+id: P072
+gender: M
+group: candidate
+name: Казимир Пунинский
+father:
+  id: P069
+  confidence: published
+  docs:
+  - D049
+documents:
+- D049

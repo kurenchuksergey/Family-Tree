@@ -1,0 +1,11 @@
+id: P075
+gender: M
+group: candidate
+name: Эммануил Пунинский
+father:
+  id: P070
+  confidence: published
+  docs:
+  - D049
+documents:
+- D049

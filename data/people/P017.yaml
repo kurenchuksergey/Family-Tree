@@ -1,0 +1,16 @@
+id: P017
+gender: M
+group: family
+name: Шеффер Иван (отчество пока неизвестно)
+birth:
+  place: Республика Коми (точное место неизвестно)
+death:
+  text: Умер (по семейному рассказу); дата и место неизвестны
+  date: '2026-12-27'
+  year: 2026
+father:
+  id: P019
+  confidence: family
+mother:
+  id: P018
+  confidence: family

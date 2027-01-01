@@ -1,0 +1,29 @@
+id: P100
+gender: F
+group: family
+name: Мария Кирилловна Куринчук / Коренчук, в браке Климчук
+role: Родная сестра прадеда Андрея
+birth:
+  text: 21.04.1912 ст.ст. (04.05.1912 н.ст.), кр. 23.04.1912 ст.ст.
+  date: '1912-05-04'
+  year: 1912
+  place: с. Любязь
+  docs:
+  - D090
+father:
+  id: P095
+  confidence: documented
+  docs:
+  - D090
+mother:
+  id: P096
+  confidence: documented
+  docs:
+  - D090
+documents:
+- D077
+- D083
+- D085
+- D087
+- D089
+- D090

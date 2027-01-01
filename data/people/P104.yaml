@@ -1,0 +1,22 @@
+id: P104
+gender: F
+group: family
+name: Марина Антоновна Круковец (в браке Куринчук)
+role: Мать прапрадеда Кирилла
+birth:
+  text: ок.1843–1844 (21 год при браке 31.10.1865)
+  date: '1865-10-31'
+  year: 1843
+  place: с. Любязь
+  docs:
+  - D107
+father:
+  id: P106
+  confidence: indirect
+  docs:
+  - D107
+documents:
+- D100
+- D101
+- D103
+- D107

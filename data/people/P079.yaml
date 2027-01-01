@@ -1,0 +1,11 @@
+id: P079
+gender: M
+group: candidate
+name: Леон Пунинский
+father:
+  id: P072
+  confidence: published
+  docs:
+  - D049
+documents:
+- D049

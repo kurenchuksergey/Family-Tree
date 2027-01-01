@@ -1,0 +1,14 @@
+id: P041
+hidden: true
+gender: F
+group: family
+father:
+  id: P008
+  confidence: documented
+  docs:
+  - D086
+mother:
+  id: P057
+  confidence: documented
+  docs:
+  - D086

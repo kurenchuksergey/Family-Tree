@@ -1,0 +1,29 @@
+id: P102
+gender: M
+group: family
+name: Левко (Лев) Якимович Абрамович
+role: Пра-прапрадед по отцовской линии, отец Анастасии
+birth:
+  text: взрослый в 1863
+  place: с. Любязь
+father:
+  id: P112
+  confidence: indirect
+  docs:
+  - D130
+  - D128
+spouses:
+- id: P110
+  docs:
+  - D106
+documents:
+- D096
+- D104
+- D106
+- D128
+- D130
+- D179
+- D190
+- D191
+- D192
+- D199

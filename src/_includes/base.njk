@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ title or heading }} · Родословная Куренчуков</title>
+<link rel="stylesheet" href="{{ '/assets/vendor/family-chart.css' | url }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
+</head>
+<body class="{{ bodyClass }}">
+<header>
+  <a class="brand" href="{{ '/' | url }}">Родословная Куренчуков</a>
+  <nav><a href="{{ '/' | url }}">Дерево</a><a href="{{ '/people/' | url }}">Люди</a><a href="{{ '/documents/' | url }}">Документы</a></nav>
+</header>
+<main>{{ content | safe }}</main>
+</body>
+</html>

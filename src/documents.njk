@@ -1,0 +1,10 @@
+---
+layout: base.njk
+title: Документы
+permalink: /documents/
+---
+{% import "macros.njk" as m %}
+<h1>Документы</h1>
+<table><tr><th>ID</th><th>Документ</th><th>О ком</th><th>Файл</th></tr>
+{% for d in db.documents %}{% if not d.hidden %}<tr><td>{{ m.doclinks([d.id]) }}</td><td>{{ d.title }}</td><td>{{ d.branch }}</td><td>{{ "есть" if d.files else "" }}</td></tr>{% endif %}{% endfor %}
+</table>

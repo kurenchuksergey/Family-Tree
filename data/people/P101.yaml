@@ -1,0 +1,26 @@
+id: P101
+gender: M
+group: family
+name: Даниил Кириллович Куринчук
+role: Старший родной брат прадеда Андрея
+birth:
+  text: 10.12.1900 ст.ст. (23.12 н.ст.), крещение 12.12 ст.ст. (25.12 н.ст.)
+  date: '1900-12-23'
+  year: 1900
+  place: с. Любязь
+  docs:
+  - D091
+father:
+  id: P095
+  confidence: documented
+  docs:
+  - D091
+mother:
+  id: P096
+  confidence: documented
+  docs:
+  - D091
+documents:
+- D089
+- D090
+- D091

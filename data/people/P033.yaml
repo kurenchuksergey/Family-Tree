@@ -1,0 +1,11 @@
+id: P033
+gender: M
+group: family
+name: Пунинский Пётр
+father:
+  id: P029
+  confidence: family
+documents:
+- D038
+- D039
+- D042

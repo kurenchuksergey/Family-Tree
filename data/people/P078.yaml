@@ -1,0 +1,11 @@
+id: P078
+gender: M
+group: candidate
+name: Иероним Пунинский
+father:
+  id: P072
+  confidence: published
+  docs:
+  - D049
+documents:
+- D049

@@ -1,0 +1,12 @@
+id: P087
+gender: M
+group: candidate
+name: Пунинский Василий Семёнович
+role: Исторический кандидат; родство не доказано
+birth:
+  text: 11.03.1887
+  date: '1887-03-11'
+  year: 1887
+  place: Могилёв
+documents:
+- D054

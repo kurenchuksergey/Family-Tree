@@ -1,0 +1,18 @@
+id: P007
+gender: F
+group: family
+name: Козлова Лидия Емельяновна
+role: Бабушка по матери
+birth:
+  text: январь 1926? (семейное свидетельство)
+  year: 1926
+  place: Точное место неизвестно
+death:
+  text: Около 2018 (семейное воспоминание, не подтверждено)
+  year: 2018
+father:
+  id: P011
+  confidence: family
+mother:
+  id: P012
+  confidence: family

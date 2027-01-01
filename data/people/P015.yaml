@@ -1,0 +1,10 @@
+id: P015
+hidden: true
+gender: M
+group: family
+father:
+  id: P016
+  confidence: family
+mother:
+  id: P001
+  confidence: family

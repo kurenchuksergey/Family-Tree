@@ -1,0 +1,11 @@
+id: P026
+gender: M
+group: candidate
+name: Мычко Иван Адамович
+role: Однофамилец из Кобылянки; родство не доказано
+birth:
+  text: '1925'
+  year: 1925
+  place: д. Кобылянка, Кличевский район
+documents:
+- D021

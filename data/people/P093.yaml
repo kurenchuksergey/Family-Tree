@@ -1,0 +1,13 @@
+id: P093
+gender: F
+group: family
+name: Козлова Вера Емельяновна (имя Вера; фамилия и отчество выведены из родительской связи)
+birth:
+  text: ок.1922
+  year: 1922
+father:
+  id: P011
+  confidence: family
+mother:
+  id: P012
+  confidence: family

@@ -1,0 +1,31 @@
+id: P095
+gender: M
+group: family
+name: Кирилл Игнатьевич Куринчук / Коренчук
+role: Прапрадед по отцовской линии
+birth:
+  text: 18.03.1873 ст.ст. (30.03.1873 н.ст.), крещён в тот же день
+  date: '1873-03-30'
+  year: 1873
+  place: с. Любязь
+  docs:
+  - D103
+father:
+  id: P099
+  confidence: documented
+  docs:
+  - D103
+mother:
+  id: P104
+  confidence: documented
+  docs:
+  - D103
+spouses:
+- id: P096
+  docs:
+  - D093
+documents:
+- D089
+- D092
+- D093
+- D103

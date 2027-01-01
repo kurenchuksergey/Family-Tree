@@ -1,0 +1,23 @@
+id: P063
+gender: F
+group: candidate
+name: Шидловская Мария-Евгения (Евгения Алексеевна)
+birth:
+  text: 21.11.1860
+  date: '1860-11-21'
+  year: 1860
+death:
+  text: 1929, им. Адамово Сенненского уезда
+  year: 1929
+father:
+  id: P065
+  confidence: published
+  docs:
+  - D047
+mother:
+  id: P064
+  confidence: published
+  docs:
+  - D047
+documents:
+- D047

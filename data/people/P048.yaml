@@ -1,0 +1,7 @@
+id: P048
+hidden: true
+gender: F
+group: family
+father:
+  id: P046
+  confidence: family

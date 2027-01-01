@@ -1,0 +1,22 @@
+---
+layout: base.njk
+pagination: { data: db.people, size: 1, alias: p }
+permalink: "/people/{{ p.id }}/"
+eleventyComputed: { title: "{{ p.display }}" }
+---
+{% import "macros.njk" as m %}
+{% macro event(label, e) %}{% if e %}<dt>{{ label }}</dt><dd>{{ e.text }}{% if e.text and e.place %}<br>{% endif %}{{ e.place }} {{ m.doclinks(e.docs) }}</dd>{% endif %}{% endmacro %}
+<p class="id">{{ p.id }}</p>
+<h1>{{ p.display }}</h1>
+{% if p.hidden %}<p class="note">Человек может быть жив, поэтому имя и даты не публикуются.</p>{% endif %}
+{% if p.group == "candidate" %}<p class="note warn">Родство с семьёй не доказано.</p>{% endif %}
+{% if p.role %}<p>{{ p.role }}</p>{% endif %}
+<dl>
+{{ event("Рождение", p.birth) }}{{ event("Смерть", p.death) }}
+{% for r in [["Отец", p.father], ["Мать", p.mother]] %}{% if r[1] %}<dt>{{ r[0] }}</dt><dd>{{ m.person(db.P[r[1].id]) }} {{ m.doclinks(r[1].docs) }}<br><small>{{ confidence[r[1].confidence] }}</small></dd>{% endif %}{% endfor %}
+{% if p.partners.length %}<dt>Супруги</dt><dd>{% for s in p.partners %}{{ m.person(db.P[s.id]) }} {{ m.doclinks(s.docs) }}<br>{% endfor %}</dd>{% endif %}
+{% if p.children.length %}<dt>Дети</dt><dd>{% for c in p.children %}{{ m.person(db.P[c]) }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>{% endif %}
+</dl>
+{% if p.group == "family" %}<p><a href="{{ '/' | url }}?root={{ p.id }}">Показать в дереве</a></p>{% endif %}
+{% if p.documents %}<h2>Документы</h2>
+<ul class="docs">{% for id in p.documents %}{% set d = db.D[id] %}<li>{{ m.doclinks([id]) }} {{ d.title or "Запись скрыта: в ней упомянут человек, который может быть жив" }}</li>{% endfor %}</ul>{% endif %}

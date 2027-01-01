@@ -1,0 +1,12 @@
+id: P097
+gender: M
+group: family
+name: Иоаким (Яким), вероятно Минич / Кречко-Минич
+role: Прапрадед по отцовской линии
+spouses:
+- id: P098
+  docs:
+  - D079
+documents:
+- D079
+- D088
