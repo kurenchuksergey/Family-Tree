@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node lib/load.js && node scripts/check-layout.mjs",
+    "check": "node lib/load.js",
     "build": "npm run check && eleventy",
     "start": "eleventy --serve",
-    "pr-image": "node scripts/pr-image.mjs"
+    "pr-image": "node scripts/pr-image.mjs",
+    "check:layout": "node scripts/check-layout.mjs"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.0",

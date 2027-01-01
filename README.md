@@ -116,7 +116,8 @@ viewed: 28.12.2026
 
 ```
 npm ci
-npm run check    # ID, ссылки, циклы, возраст родителей, лишние поля у скрытых; наложения на схеме
+npm run check    # ID, ссылки, циклы, возраст родителей, лишние поля у скрытых
+npm run check:layout  # схема: наложения карточек, линии сквозь карточки
 npm start        # сайт на http://localhost:8080/Family-Tree/
 npm run pr-image -- pr.png P014 P122   # картинка связей для пул-реквеста; нужен playwright
 ```

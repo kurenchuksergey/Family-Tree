@@ -80,8 +80,12 @@ function arrange(G, visible) {
   }
   function full(id) { // то же плюс братья, сёстры и предки
     const sibs = [id];
-    for (let i = 0; i < sibs.length; i++) for (const u of of[sibs[i]].up) for (const c of u.children) if (!sibs.includes(c.id) && !used.has(c.id)) sibs.push(c.id);
-    const ups = [...new Set(sibs.flatMap((q) => of[q].up))].filter((u) => u.parents.some((q) => !used.has(q)));
+    const add = (u) => u.children.forEach((c) => { if (!sibs.includes(c.id) && !used.has(c.id)) sibs.push(c.id); });
+    for (let i = 0; i < sibs.length; i++) for (const u of of[sibs[i]].up) {
+      add(u); // у кого записан только один из родителей, стоят вместе с остальными детьми этого родителя
+      for (const q of u.parents) for (const v of of[q].own) if (v.kind === u.kind && (v.parents.length === 1 || u.parents.length === 1)) add(v);
+    }
+    const ups = [...new Set(sibs.flatMap((q) => of[q].up))].filter((u) => u.parents.some((q) => !used.has(q))).sort((a, b) => b.parents.length - a.parents.length);
     const left = byId[id].gender !== "F"; // братья и сёстры отца слева, матери справа
     sibs.forEach((q) => used.add(q)); ups.forEach((u) => done.add(u));
     const rest = sibs.slice(1).sort((a, b) => year(a) - year(b));
@@ -91,12 +95,18 @@ function arrange(G, visible) {
     let s = pack(order);
     for (const u of ups) {
       const kids = u.children.map((c) => c.id).filter((c) => c in s.x);
-      const pars = u.parents.filter((q) => !used.has(q)); if (!pars.length || !kids.length) continue;
+      const pars = u.parents.filter((q) => !used.has(q)); if (!kids.length) continue;
+      if (!pars.length) { const q = u.parents[0]; corridor(s, s.x[q], row[q], Math.min(...kids.map((c) => row[c]))); continue; }
       const mid = (Math.min(...kids.map((c) => s.x[c])) + Math.max(...kids.map((c) => s.x[c]))) / 2;
       const top = Math.min(...kids.map((c) => row[c])), low = Math.max(...u.parents.map((q) => row[q]));
       corridor(s, mid, low, top); kids.forEach((c) => corridor(s, s.x[c], top, row[c]));
       const c = join({ x: {}, rows: {} }, s, -mid);
-      if (pars.length === 1) { const a = full(pars[0]); join(c, a, a.x[pars[0]] ? -a.x[pars[0]] : 0); s = c; }
+      if (pars.length === 1) {
+        const a = full(pars[0]), dx = -a.x[pars[0]];
+        const hit = Object.keys(a.rows).some((r) => c.rows[r] && a.rows[r][0] + dx < c.rows[r][1] + GAP && a.rows[r][1] + dx > c.rows[r][0] - GAP);
+        if (hit) corridor(a, a.x[pars[0]], row[pars[0]], top);
+        join(c, a, hit ? clear(c, a) : dx); s = c; // ровно над детьми, а если занято, то сбоку
+      }
       else {
         const [f, m] = pars.sort((a, b) => (byId[a].gender === "F") - (byId[b].gender === "F"));
         const zero = (q) => { const t = full(q); corridor(t, t.x[q], row[q], low + 1); return join({ x: {}, rows: {} }, t, -t.x[q]); };
@@ -146,7 +156,8 @@ function arrange(G, visible) {
     plan.cx = cx; plan.low = low;
     if (par.length === 2 && !plan.direct) lane(low, a, b, (y) => { plan.wed = y; });
     if (kids.length) {
-      const top = Math.min(...kids.map((c) => row[c])), ks = kids.map(X), from = cx ?? ks[0];
+      const kin = par.length ? of[par[0]].own.concat(par[1] ? of[par[1]].own : []).filter((v) => v.kind === u.kind && (v.parents.length === 1 || par.length === 1)) : [];
+      const top = Math.min(...[u, ...kin].flatMap((v) => v.children).map((c) => row[c.id])), ks = kids.map(X), from = cx ?? ks[0];
       plan.top = top;
       if (ks.every((k) => k === from)) plan.straight = true;
       else lane(top - 1, Math.min(from, ...ks), Math.max(from, ...ks), (y) => { plan.bus = y; });
@@ -178,8 +189,8 @@ function arrange(G, visible) {
   const links = [], top = (id) => pos[id].y - H / 2, bottom = (id) => pos[id].y + H / 2;
   for (const p of plans) {
     if (p.e) {
-      const { a, b, kind } = p.e, same = kind === "possible-same", bus = p.bus ?? (top(a) + top(b)) / 2;
-      const [s, t] = row[a] <= row[b] ? [a, b] : [b, a];
+      const { a, b, kind } = p.e, same = kind === "possible-same", [s, t] = row[a] <= row[b] ? [a, b] : [b, a];
+      const bus = p.bus ?? (bottom(s) + top(t)) / 2;
       const k = same ? 16 : 0; // сдвиг, чтобы не слиться с линией от родителей
       links.push({ a, b, kind, d: `M${pos[s].x + k} ${same ? top(s) : bottom(s)}V${bus}H${pos[t].x + k}V${top(t)}` });
       continue;
