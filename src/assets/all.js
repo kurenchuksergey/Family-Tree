@@ -90,11 +90,11 @@
     const s = size(), r = panel.getBoundingClientRect(), side = !panel.hidden && innerWidth > 640;
     const pw = side ? r.width : 0, H0 = panel.hidden || side ? s.height : Math.max(140, r.top - s.top);
     const [x0, x1] = d3.extent(list, (p) => p.x), [y0, y1] = d3.extent(list, (p) => p.y);
-    const bw = x1 - x0 + w + 130, bh = y1 - y0 + h + 70;
-    const whole = Math.min(1.1, (s.width - pw) / bw, H0 / bh), k = focus ? Math.max(whole, 0.5) : whole;
+    const LEFT = 84, free = s.width - pw - LEFT - 16; // слева место для подписей десятилетий
+    const whole = Math.min(1.1, free / (x1 - x0 + w + 30), H0 / (y1 - y0 + h + 60)), k = focus ? Math.max(whole, 0.5) : whole;
     // если всё не помещается читаемо, в центре остаётся выбранный человек
     const [mx, my] = k > whole ? [focus.x, focus.y] : [(x0 + x1) / 2, (y0 + y1) / 2];
-    const t = d3.zoomIdentity.translate((s.width - pw) / 2 + 24 - k * mx, H0 / 2 - k * my).scale(k);
+    const t = d3.zoomIdentity.translate(LEFT + free / 2 - k * mx, H0 / 2 - k * my).scale(k);
     (animate && !calm ? svg.transition().duration(500) : svg).call(zoom.transform, t);
   }
   let current = null, branch = null, line = false;

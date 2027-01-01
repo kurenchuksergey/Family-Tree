@@ -192,7 +192,7 @@ function arrange(G, visible) {
       const { a, b, kind } = p.e, same = kind === "possible-same", [s, t] = row[a] <= row[b] ? [a, b] : [b, a];
       const bus = p.bus ?? (bottom(s) + top(t)) / 2;
       const k = same ? 16 : 0; // сдвиг, чтобы не слиться с линией от родителей
-      links.push({ a, b, kind, d: `M${pos[s].x + k} ${same ? top(s) : bottom(s)}V${bus}H${pos[t].x + k}V${top(t)}` });
+      links.push({ a, b, kind, d: `M${pos[s].x + k} ${same && p.bus !== undefined ? top(s) : bottom(s)}V${bus}H${pos[t].x + k}V${top(t)}` });
       continue;
     }
     const { u, cx } = p; let start = null;
