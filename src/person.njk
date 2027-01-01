@@ -9,6 +9,12 @@ eleventyComputed: { title: "{{ p.display }}" }
 <p class="id">{{ p.id }}</p>
 <h1>{{ p.display }}</h1>
 {% set crest = p.crest %}{% if crest %}<p class="crest"><img src="{{ ('/assets/' + crest.file) | url }}" alt="Герб {{ crest.name }}" width="64"><span>Герб «{{ crest.name }}». {{ crest.note }} {{ m.doclinks([crest.doc]) }}</span></p>{% endif %}
+{% if p.photos.length %}<div id="photos"></div>
+<noscript>{% for f in p.photos %}<p><a href="{{ ('/files/' + f.file) | url }}">Фотография: {{ f.text or p.display }}</a></p>{% endfor %}</noscript>
+<script>window.SITE = { files: "{{ '/files/' | url }}", thumbs: "{{ '/thumbs/' | url }}", documents: "{{ '/documents/' | url }}" };</script>
+<script src="{{ '/assets/photos.js' | url }}"></script>
+<script type="application/json" id="photodata">{{ { list: p.photos, name: p.display } | json | replace("<", "\\u003c") | safe }}</script>
+<script>{ const d = JSON.parse(document.getElementById("photodata").textContent); document.getElementById("photos").append(Photos.gallery(d.list, d.name)); }</script>{% endif %}
 {% if p.hidden %}<p class="note">Имя и даты этого человека не публикуются.</p>{% endif %}
 {% if p.group == "candidate" %}<p class="note warn">Родство с семьёй не доказано.</p>{% endif %}
 {% if p.role %}<p>{{ p.role }}</p>{% endif %}

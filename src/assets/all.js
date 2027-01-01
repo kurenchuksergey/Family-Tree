@@ -39,6 +39,12 @@
 
   node.filter((p) => p.crest).select(".nt").classed("with-arms", true);
 
+  // фотография человека на том же месте; она важнее герба
+  const shot = node.filter((p) => p.photos.length);
+  shot.select(".arms").remove();
+  shot.select(".nt").classed("with-arms", false).classed("with-photo", true).append("xhtml:img").attr("class", "ph").attr("alt", "").attr("loading", "lazy")
+    .attr("src", (p) => Photos.thumb(p.photos[0])).each(function (p) { Photos.bind(this, p.photos, p.name); });
+
   const everyone = new Set(G.people.map((p) => p.id));
   let shown = new Set();
   function draw(ids, animate = true) {
@@ -134,6 +140,7 @@
       <h3>Документы</h3>${p.docs.length ? `<ul class="docs">${p.docs.map((x) => `<li>${doc(x.id)} ${esc(x.title)}<small>${esc(x.ref)}</small>${x.notes ? `<details><summary>Что в документе</summary><p>${esc(x.notes)}</p></details>` : ""}${safe(x.url) ? `<a href="${safe(x.url)}" target="_blank" rel="noopener">Открыть в архиве ↗</a>` : ""}</li>`).join("")}</ul>` : '<p class="note">Документов пока нет.</p>'}
       ${seen.length ? `<h3>Где ещё упоминается</h3><ul class="docs">${seen.join("")}</ul>` : ""}
       <p><a href="${SITE.people}${encodeURIComponent(p.id)}/">Отдельная страница</a></p>`;
+    if (p.photos.length) panel.querySelector("h2").after(Photos.gallery(p.photos, p.name));
     panel.hidden = false; panel.scrollTop = 0;
     panel.querySelector(".close").onclick = () => { panel.hidden = true; };
     panel.querySelectorAll(".kin").forEach((b) => { b.onclick = () => select(b.dataset.id); });

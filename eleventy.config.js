@@ -1,5 +1,6 @@
 import { load } from "./lib/load.js";
 import { graph } from "./lib/graph.js";
+import { thumbs } from "./lib/thumbs.js";
 
 const confidence = {
   documented: "подтверждено документом",
@@ -10,6 +11,7 @@ const confidence = {
 
 export default function (config) {
   config.addGlobalData("db", () => { const db = load(); db.graph = graph(db, confidence); return db; });
+  config.on("eleventy.after", () => thumbs(load().people, "files", "_site/thumbs"));
   config.addGlobalData("confidence", confidence);
   // текст со ссылками на P, D и C; ссылки ведут только на существующие открытые записи
   config.addFilter("refs", (text, db) => {

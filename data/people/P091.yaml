@@ -18,3 +18,7 @@ related:
 - id: P033
   kind: possible-same
   text: возможно, это он и есть
+photos:
+- {file: D065-1.jpg, doc: D065, text: В форме с наградами}
+- {file: D065-2.jpg, doc: D065, text: В форме}
+- {file: D065-3.jpg, doc: D065, text: В гражданской одежде}
