@@ -165,8 +165,8 @@ function arrange(G, visible) {
   }
   for (const e of extra) {
     const plan = { e }; plans.push(plan);
-    const same = e.kind === "possible-same", r = Math.max(row[e.a], row[e.b]) - 1;
-    if (X(e.a) !== X(e.b)) lane(same ? Math.min(row[e.a], row[e.b]) - 1 : r, X(e.a), X(e.b), (y) => { plan.bus = y; });
+    const r = Math.max(row[e.a], row[e.b]) - 1;
+    if (X(e.a) !== X(e.b)) lane(r, X(e.a), X(e.b), (y) => { plan.bus = y; });
   }
   jobs.sort((p, q) => (p.b - p.a) - (q.b - q.a));
   for (const j of jobs) { const L = (lanes[j.r] ??= []); j.n = L.findIndex((t) => t.every((k) => k.b + 10 < j.a || k.a - 10 > j.b)); if (j.n < 0) { j.n = L.length; L.push([]); } L[j.n].push(j); }
@@ -192,7 +192,7 @@ function arrange(G, visible) {
       const { a, b, kind } = p.e, same = kind === "possible-same", [s, t] = row[a] <= row[b] ? [a, b] : [b, a];
       const bus = p.bus ?? (bottom(s) + top(t)) / 2;
       const k = same ? 16 : 0; // сдвиг, чтобы не слиться с линией от родителей
-      links.push({ a, b, kind, d: `M${pos[s].x + k} ${same && p.bus !== undefined ? top(s) : bottom(s)}V${bus}H${pos[t].x + k}V${top(t)}` });
+      links.push({ a, b, kind, d: `M${pos[s].x + k} ${row[a] === row[b] ? top(s) : bottom(s)}V${bus}H${pos[t].x + k}V${top(t)}` });
       continue;
     }
     const { u, cx } = p; let start = null;
