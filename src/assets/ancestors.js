@@ -17,9 +17,9 @@
     .setCardDim({ width: 200, height: 92 })
     .setCardInnerHtmlCreator((d) => {
       const p = d.data.data;
-      const arms = p.crest && SITE.assets + p.crest.file;
-      return `<div class="person ${p.hidden ? "hidden-person" : p.proof}${arms ? " with-arms" : ""}"${arms ? ` style="background-image:url('${esc(arms)}')"` : ""}>
-        <b>${esc(p.name)}</b><span>${esc(p.years)}</span>
+      const photo = p.photos[0], arms = !photo && p.crest && SITE.assets + p.crest.file;
+      return `<div class="person ${p.hidden ? "hidden-person" : p.proof}${arms ? " with-arms" : ""}${photo ? " with-photo" : ""}"${arms ? ` style="background-image:url('${esc(arms)}')"` : ""}>
+        <b>${esc(p.name)}</b><span>${esc(p.years)}</span>${photo ? `<img class="ph" src="${esc(Photos.thumb(photo))}" alt="" data-photo="${esc(d.data.id)}">` : ""}
         ${p.hidden ? "" : `<a href="${SITE.people}${encodeURIComponent(d.data.id)}/" data-docs="${p.docs.length ? esc(d.data.id) : ""}" onclick="event.stopPropagation()">${p.docs.length ? "Документы: " + p.docs.length : "Подробнее"}</a>`}
       </div>`;
     });
@@ -34,6 +34,13 @@
     panel.hidden = false;
     panel.querySelector("button").onclick = () => { panel.hidden = true; };
   };
+  // карточки перерисовываются, поэтому фотографии подключаем при первом наведении или нажатии
+  for (const type of ["pointerover", "pointerdown"]) document.getElementById("tree").addEventListener(type, (e) => {
+    const id = e.target.dataset?.photo;
+    if (!id || e.target.bound) return;
+    e.target.bound = true; Photos.bind(e.target, byId[id].data.photos, byId[id].data.name);
+    if (type === "pointerover") e.target.dispatchEvent(new PointerEvent("pointerenter", { pointerType: e.pointerType }));
+  }, true);
   document.getElementById("tree").addEventListener("click", (e) => {
     const a = e.target.closest("a[data-docs]");
     if (!a || !a.dataset.docs || e.ctrlKey || e.metaKey) return;
