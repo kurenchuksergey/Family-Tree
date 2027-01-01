@@ -4,6 +4,15 @@ group: candidate
 branch: puninsky-namesakes
 name: Пунинский Аполлон Александрович
 role: Поручик пограничной стражи, Первая мировая
+death:
+  text: Расстрелян, список от 07.12.1920, Ялта
+  year: 1920
+  docs:
+  - D204
+spouses:
+- id: P121
+  docs:
+  - D204
 documents:
 - D203
 - D204

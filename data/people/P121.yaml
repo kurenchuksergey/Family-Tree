@@ -6,11 +6,13 @@ name: Пунинская Зинаида Михайловна
 birth:
   text: '1893'
   year: 1893
+  place: г. Ванев, Тульская губерния (так в источнике)
   docs:
   - D204
-related:
-- id: P120
-  kind: possible-spouse
-  text: вероятная жена Аполлона
+death:
+  text: Расстреляна, список от 07.12.1920, Ялта
+  year: 1920
+  docs:
+  - D204
 documents:
 - D204
