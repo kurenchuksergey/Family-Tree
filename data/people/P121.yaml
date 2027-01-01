@@ -1,0 +1,16 @@
+id: P121
+gender: F
+group: candidate
+branch: puninsky-namesakes
+name: Пунинская Зинаида Михайловна
+birth:
+  text: '1893'
+  year: 1893
+  docs:
+  - D204
+related:
+- id: P120
+  kind: possible-spouse
+  text: вероятная жена Аполлона
+documents:
+- D204

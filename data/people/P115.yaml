@@ -1,0 +1,25 @@
+id: P115
+gender: M
+group: candidate
+branch: lashkov
+name: Лашков Иван Семёнович
+birth:
+  text: '1901'
+  year: 1901
+  place: д. Агеевщина, Могилёвский район (место жительства)
+  docs:
+  - D200
+death:
+  text: 17.02.1942, в лагере
+  date: '1942-02-17'
+  year: 1942
+  docs:
+  - D200
+related:
+- id: P014
+  kind: possible-sibling
+  text: 'возможный брат Сидора: то же отчество и деревня'
+documents:
+- D200
+- D205
+- D206

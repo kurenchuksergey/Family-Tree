@@ -1,0 +1,17 @@
+id: P117
+gender: M
+group: candidate
+branch: puninsky
+name: Пунинский Александр Владимирович
+birth:
+  text: '1882'
+  year: 1882
+  place: д. Стрикили, Горецкий район (место жительства)
+  docs:
+  - D201
+related:
+- id: P032
+  kind: possible-same
+  text: возможно, это он и есть
+documents:
+- D201

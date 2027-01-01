@@ -12,6 +12,8 @@ death:
   year: 1944
 documents:
 - D009
+- D205
+- D206
 related:
 - id: P006
   kind: possible-parent

@@ -1,0 +1,18 @@
+id: P119
+gender: M
+group: candidate
+branch: puninsky-namesakes
+name: Пунинский Виктор Антонович
+birth:
+  text: '1902'
+  year: 1902
+  place: д. Гуслищи, Могилёвский район (по списку)
+  docs:
+  - D202
+death:
+  text: Пропал без вести в сентябре 1944
+  year: 1944
+  docs:
+  - D202
+documents:
+- D202
