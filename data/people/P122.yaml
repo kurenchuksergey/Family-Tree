@@ -1,17 +1,13 @@
 id: P122
 gender: F
-group: candidate
+group: family
 branch: lashkov
 name: Лажкова Аксинья Прохоровна
-role: Жена Сидора Лажкова
+role: Жена Сидора Лажкова, вероятная мать Михаила
 birth:
   place: д. Агеевщина, Мостокский с/с (место жительства)
   docs:
   - D208
-related:
-- id: P006
-  kind: possible-parent
-  text: возможная мать Михаила, если Сидор его отец
 documents:
 - D208
 - D009
