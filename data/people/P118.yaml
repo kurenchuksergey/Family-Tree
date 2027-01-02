@@ -1,0 +1,23 @@
+id: P118
+gender: M
+group: candidate
+branch: puninsky
+name: Пунинский Всеволод Александрович
+birth:
+  text: '1922'
+  year: 1922
+  place: д. Стрикили, Горецкий район (место жительства)
+  docs:
+  - D201
+death:
+  text: 1944, погиб на фронте
+  year: 1944
+  docs:
+  - D201
+father:
+  id: P117
+  confidence: indirect
+  docs:
+  - D201
+documents:
+- D201

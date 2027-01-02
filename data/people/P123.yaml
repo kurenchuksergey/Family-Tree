@@ -1,0 +1,27 @@
+id: P123
+gender: M
+group: candidate
+branch: lashkov
+name: Лажков Пётр Семёнович
+birth:
+  text: '1895'
+  year: 1895
+  place: д. Павловка, Мостокский с/с, Могилёвский район
+  docs:
+  - D210
+death:
+  text: Пропал без вести, сентябрь 1944 (по донесению)
+  year: 1944
+  docs:
+  - D209
+  - D210
+related:
+- id: P014
+  kind: possible-sibling
+  text: 'возможный брат Сидора: то же отчество и сельсовет, но другая деревня и другой приход'
+documents:
+- D209
+- D210
+- D215
+- D205
+- D221

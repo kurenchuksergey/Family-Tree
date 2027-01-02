@@ -1,18 +1,34 @@
 id: P014
 gender: M
-group: candidate
+group: family
 branch: lashkov
 name: Лажков Сидор Семёнович
 birth:
   text: '1899'
   year: 1899
   place: д. Агеевка, Могилёвский район, Мостокский с/с
+  docs:
+  - D009
+  - D208
 death:
-  text: Пропал без вести, август 1944 (по донесению); судьба не установлена
+  text: 'Пропал без вести: по D208 в июле 1941, в донесениях проставлен август 1944'
   year: 1944
+  docs:
+  - D009
+  - D208
+  - D209
 documents:
 - D009
-related:
-- id: P006
-  kind: possible-parent
-  text: вероятный отец Михаила
+- D205
+- D206
+- D208
+- D209
+- D216
+- D221
+- D225
+- D226
+spouses:
+- id: P122
+  docs:
+  - D208
+role: 'Прадед: отец Михаила'

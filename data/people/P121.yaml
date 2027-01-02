@@ -1,0 +1,18 @@
+id: P121
+gender: F
+group: candidate
+branch: puninsky-namesakes
+name: Пунинская Зинаида Михайловна
+birth:
+  text: '1893'
+  year: 1893
+  place: г. Ванев, Тульская губерния (так в источнике)
+  docs:
+  - D204
+death:
+  text: В ялтинском расстрельном списке от 07.12.1920
+  year: 1920
+  docs:
+  - D204
+documents:
+- D204
